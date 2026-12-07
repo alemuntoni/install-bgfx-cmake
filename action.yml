@@ -59,7 +59,7 @@ runs:
       id: download-bgfx
       if: |
         inputs.force-build != 'true' &&
-        (inputs.build-type == 'Release' || (runner.os == 'Windows' && inputs.build-type == 'Debug')) &&
+        (inputs.build-type == 'Release' || inputs.build-type == 'Debug') &&
         (inputs.cache != 'true' || steps.cache-bgfx.outputs.cache-hit != 'true')
       shell: bash
       env:

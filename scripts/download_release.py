@@ -42,22 +42,20 @@ def get_target_custom_asset_names(version: str, runner_os: str, runner_arch: str
     arch_name = runner_arch.strip().lower()
     norm_arch = "arm64" if arch_name in ("arm64", "aarch64") else ("x64" if arch_name in ("x64", "x86_64", "amd64") else arch_name)
     is_debug = build_type.strip().lower() == "debug"
+    suffix = "-Debug" if is_debug else ""
 
     names: List[str] = []
     if os_name == "linux":
         if norm_arch in ("x64", "arm64"):
-            names.append(f"bgfx-install-linux-{norm_arch}-{version}.tar.gz")
+            names.append(f"bgfx-install-linux-{norm_arch}{suffix}-{version}.tar.gz")
     elif os_name == "macos":
         # Check universal first (covers both Intel and Apple Silicon)
-        names.append(f"bgfx-install-macos-universal-{version}.tar.gz")
+        names.append(f"bgfx-install-macos-universal{suffix}-{version}.tar.gz")
         if norm_arch in ("arm64", "x64"):
-            names.append(f"bgfx-install-macos-{norm_arch}-{version}.tar.gz")
+            names.append(f"bgfx-install-macos-{norm_arch}{suffix}-{version}.tar.gz")
     elif os_name == "windows":
         if norm_arch == "x64":
-            if is_debug:
-                names.append(f"bgfx-install-windows-x64-Debug-{version}.tar.gz")
-            else:
-                names.append(f"bgfx-install-windows-x64-{version}.tar.gz")
+            names.append(f"bgfx-install-windows-x64{suffix}-{version}.tar.gz")
 
     return names
 

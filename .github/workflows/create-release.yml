@@ -48,16 +48,32 @@ jobs:
             platform_id: linux-x64
             build_type: 'Release'
             cmake_args: ''
+          - name: linux-x64-debug
+            os: ubuntu-22.04
+            platform_id: linux-x64-Debug
+            build_type: 'Debug'
+            cmake_args: ''
           - name: linux-arm64
             os: ubuntu-24.04-arm
             platform_id: linux-arm64
             build_type: 'Release'
             cmake_args: ''
             continue_on_error: true
+          - name: linux-arm64-debug
+            os: ubuntu-24.04-arm
+            platform_id: linux-arm64-Debug
+            build_type: 'Debug'
+            cmake_args: ''
+            continue_on_error: true
           - name: macos-universal
             os: macos-latest
             platform_id: macos-universal
             build_type: 'Release'
+            cmake_args: '-DCMAKE_OSX_ARCHITECTURES=x86_64;arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0'
+          - name: macos-universal-debug
+            os: macos-latest
+            platform_id: macos-universal-Debug
+            build_type: 'Debug'
             cmake_args: '-DCMAKE_OSX_ARCHITECTURES=x86_64;arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0'
           - name: windows-x64
             os: windows-latest
