@@ -115,7 +115,23 @@ runs:
         
         WORKSPACE_PATH="${WORKSPACE//\\//}"
 
-        cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE="${BUILD_TYPE}" -DBGFX_BUILD_EXAMPLES=OFF -DBUILD_SHARED_LIBS=OFF -DCMAKE_INSTALL_PREFIX="$WORKSPACE_PATH/bgfx-install" $CMAKE_ARGS
+        framework_args=()
+        if [[ "$RUNNER_OS" == "macOS" ]]; then
+          # Keep the build runner's SDK paths out of the installed CMake targets.
+          framework_args=(
+            '-DFOUNDATION_LIBRARY:STRING=-framework Foundation'
+            '-DCOCOA_LIBRARY:STRING=-framework Cocoa'
+            '-DMETAL_LIBRARY:STRING=-framework Metal'
+            '-DQUARTZCORE_LIBRARY:STRING=-framework QuartzCore'
+            '-DIOKIT_LIBRARY:STRING=-framework IOKit'
+            '-DCOREFOUNDATION_LIBRARY:STRING=-framework CoreFoundation'
+            '-DVIDEOTOOLBOX_LIBRARY:STRING=-framework VideoToolbox'
+            '-DCOREMEDIA_LIBRARY:STRING=-framework CoreMedia'
+            '-DCOREVIDEO_LIBRARY:STRING=-framework CoreVideo'
+          )
+        fi
+
+        cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE="${BUILD_TYPE}" -DBGFX_BUILD_EXAMPLES=OFF -DBUILD_SHARED_LIBS=OFF -DCMAKE_INSTALL_PREFIX="$WORKSPACE_PATH/bgfx-install" "${framework_args[@]}" $CMAKE_ARGS
         cmake --build build --config "${BUILD_TYPE}" --target install
 
     - name: Set CMAKE_PREFIX_PATH
