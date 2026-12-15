@@ -48,7 +48,7 @@ steps:
 
 | Name | Description | Default |
 | --- | --- | --- |
-| `bgfx-version` | The tag or branch of `bgfx.cmake` to clone or download. | `v1.175.9682-625` |
+| `bgfx-version` | The tag or branch of `bgfx.cmake` to clone or download. | `v1.176.9687-626` |
 | `cache` | Whether to cache the installation (`'true'` or `'false'`). | `'true'` |
 | `cache-key-prefix` | Prefix string for the GitHub cache key. | `bgfx-install` |
 | `build-type` | The CMAKE_BUILD_TYPE (e.g. `Release`, `Debug`). | `Release` |
